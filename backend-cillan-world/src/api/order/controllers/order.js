@@ -41,11 +41,14 @@ module.exports = createCoreController('api::order.order', ({ strapi }) => ({
 
       const catalogProducts = await strapi.entityService.findMany('api::product.product', {
         filters: { id: { $in: productIds } },
-        fields: ['id', 'price'],
+        fields: ['id', 'price', 'slug'],
       });
 
       const priceById = new Map(
         (catalogProducts || []).map((product) => [Number(product.id), Number(product.price) || 0])
+      );
+      const slugById = new Map(
+        (catalogProducts || []).map((product) => [Number(product.id), product.slug || null])
       );
 
       const computedTotal = products.reduce((sum, product) => {
@@ -64,6 +67,7 @@ module.exports = createCoreController('api::order.order', ({ strapi }) => ({
           products: products.map((p) => ({
             id: p.id,
             name: p.name,
+            slug: slugById.get(Number(p.id)) || null,
             quantity: p.quantity,
             size: p.size || 'N/A',
             color: p.color || 'N/A',

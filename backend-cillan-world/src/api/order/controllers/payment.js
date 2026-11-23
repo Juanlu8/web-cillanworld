@@ -100,17 +100,18 @@ const formatAddressLines = (address) => {
   return lines;
 };
 
-const formatProducts = (products) => {
+const formatProducts = (products, { includeSlug = false } = {}) => {
   const items = Array.isArray(products) ? products : [];
 
   const htmlRows = items.map((item) => {
     const name = escapeHtml(item?.name || `Producto ${item?.id || ''}`.trim() || 'Producto');
     const quantity = Number(item?.quantity) || 1;
+    const slug = includeSlug && item?.slug ? ` - Ref: ${escapeHtml(item.slug)}` : '';
     const size = item?.size ? ` - Talla: ${escapeHtml(item.size)}` : '';
     const color = item?.color ? ` - Color: ${escapeHtml(item.color)}` : '';
     return `
       <tr>
-        <td style="padding: 6px 0;">${name}${size}${color}</td>
+        <td style="padding: 6px 0;">${name}${slug}${size}${color}</td>
         <td style="padding: 6px 0; text-align: right;">x${quantity}</td>
       </tr>
     `;
@@ -119,9 +120,10 @@ const formatProducts = (products) => {
   const textLines = items.map((item) => {
     const name = item?.name || `Producto ${item?.id || ''}`.trim() || 'Producto';
     const quantity = Number(item?.quantity) || 1;
+    const slug = includeSlug && item?.slug ? ` - Ref: ${item.slug}` : '';
     const size = item?.size ? ` - Talla: ${item.size}` : '';
     const color = item?.color ? ` - Color: ${item.color}` : '';
-    return `- ${name}${size}${color} x${quantity}`;
+    return `- ${name}${slug}${size}${color} x${quantity}`;
   });
 
   return { htmlRows, textLines };
@@ -133,7 +135,7 @@ const buildEmailContent = (order, options) => {
     ? `<img src="${logoUrl}" alt="Cillan World" style="max-width: 160px; height: auto; margin-bottom: 16px; display: block; background-color: #ffffff;" />`
     : '';
 
-  const products = formatProducts(order.products);
+  const products = formatProducts(order.products, { includeSlug: options?.includeSlug });
   const pricing = (order.metadata && order.metadata.pricing) || {};
   const subtotalLabel = formatMoney(pricing.subtotalAmount, order.currency || 'EUR');
   const shippingLabel = formatMoney(pricing.shippingAmount, order.currency || 'EUR');
@@ -212,7 +214,7 @@ Si tienes alguna duda, responde a este correo.
 };
 
 const buildAdminEmail = (order, logoUrl) => {
-  const content = buildEmailContent(order, { logoUrl });
+  const content = buildEmailContent(order, { logoUrl, includeSlug: true });
   const subject = `Nuevo pedido pagado - #${order.id}`;
 
   const shippingHtml = content.shippingLines.length
