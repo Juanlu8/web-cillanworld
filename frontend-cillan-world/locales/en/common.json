@@ -102,6 +102,7 @@
     "loading_product": "Loading product...",
     "product_not_found": "Product not found",
     "which_size": "Which size should I choose?",
+    "sold_out": "Sold out",
     "select_size_validation": "Please select a size before adding to the bag",
     "details": "Details",
     "materials": "Materials",

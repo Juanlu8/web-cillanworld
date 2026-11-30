@@ -7,6 +7,7 @@ export type ProductType = {
     details_en: string;
     active: boolean;
     isFeatured: boolean;
+    soldOut?: boolean;
     price: number;
     sizeType?: "alpha" | "numeric";
     sizeOptions?: Array<string | number>;

@@ -70,6 +70,12 @@ export default function ProductCard({ product }: Props) {
           />
         </div>
       )}
+
+      {product.attributes.soldOut && (
+        <span className="absolute top-2 left-2 z-10 bg-black text-white text-xs font-semibold uppercase tracking-wide px-2 py-1 rounded">
+          {t("product.sold_out")}
+        </span>
+      )}
     </Link>
   );
 }

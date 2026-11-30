@@ -510,6 +510,8 @@ export default function ProductPageClient({ initialProduct, allProducts }: Props
 
     sizeOptions,
 
+    soldOut,
+
     slug: productSlug,
 
   } = product.attributes;
@@ -865,6 +867,12 @@ export default function ProductPageClient({ initialProduct, allProducts }: Props
 
           <h2 className="text-4xl font-bold text-center">{price}€</h2>
 
+          {soldOut && (
+            <span className="self-center bg-black text-white text-sm font-semibold uppercase tracking-wide px-3 py-1 rounded">
+              {t("product.sold_out")}
+            </span>
+          )}
+
           {/* Header con título y botón compartir */}
           <div className="flex items-center justify-between gap-2">
             {sizeGuideImage && (
@@ -969,15 +977,21 @@ export default function ProductPageClient({ initialProduct, allProducts }: Props
 
                   key={size}
 
-                  className={`border rounded-md py-2 font-medium transition cursor-pointer
+                  disabled={soldOut}
+
+                  className={`border rounded-md py-2 font-medium transition
 
                     ${
 
-                      selectedSize === size
+                      soldOut
 
-                        ? "bg-black text-white"
+                        ? "border-gray-300 text-gray-400 line-through cursor-not-allowed"
 
-                        : "border-black hover:bg-black hover:text-white"
+                        : selectedSize === size
+
+                        ? "bg-black text-white cursor-pointer"
+
+                        : "border-black hover:bg-black hover:text-white cursor-pointer"
 
                     }
 
@@ -1005,7 +1019,11 @@ export default function ProductPageClient({ initialProduct, allProducts }: Props
 
             <button
 
+              disabled={soldOut}
+
               onClick={() => {
+
+                if (soldOut) return;
 
                 if (!selectedSize) {
 
@@ -1035,11 +1053,15 @@ export default function ProductPageClient({ initialProduct, allProducts }: Props
 
               }}
 
-              className="border border-black rounded-md py-12 mt-2 w-full font-semibold cursor-pointer hover:bg-black hover:text-white transition"
+              className={`border rounded-md py-12 mt-2 w-full font-semibold transition ${
+                soldOut
+                  ? "border-gray-300 text-gray-400 cursor-not-allowed"
+                  : "border-black cursor-pointer hover:bg-black hover:text-white"
+              }`}
 
             >
 
-              {t("product.add_to_bag").toUpperCase()}
+              {(soldOut ? t("product.sold_out") : t("product.add_to_bag")).toUpperCase()}
 
             </button>
 

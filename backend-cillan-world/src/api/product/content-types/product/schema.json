@@ -39,6 +39,10 @@
     "isFeatured": {
       "type": "boolean"
     },
+    "soldOut": {
+      "type": "boolean",
+      "default": false
+    },
     "price": {
       "type": "decimal"
     },

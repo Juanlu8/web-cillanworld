@@ -41,8 +41,14 @@ module.exports = createCoreController('api::order.order', ({ strapi }) => ({
 
       const catalogProducts = await strapi.entityService.findMany('api::product.product', {
         filters: { id: { $in: productIds } },
-        fields: ['id', 'price', 'slug'],
+        fields: ['id', 'price', 'slug', 'soldOut'],
       });
+
+      const soldOutProduct = (catalogProducts || []).find((product) => product.soldOut);
+      if (soldOutProduct) {
+        ctx.response.status = 400;
+        return { error: `Product ${soldOutProduct.slug || soldOutProduct.id} is sold out` };
+      }
 
       const priceById = new Map(
         (catalogProducts || []).map((product) => [Number(product.id), Number(product.price) || 0])

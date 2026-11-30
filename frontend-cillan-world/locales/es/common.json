@@ -108,6 +108,7 @@
     "loading_product": "Cargando producto...",
     "product_not_found": "Producto no encontrado",
     "which_size": "¿Que talla debería elegir?",
+    "sold_out": "Agotado",
     "select_size_validation": "Por favor, seleccione una talla antes de añadir a la cesta",
     "details": "Detalles",
     "materials": "Materiales",
