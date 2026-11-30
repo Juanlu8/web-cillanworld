@@ -536,6 +536,11 @@ export default function ProductPageClient({ initialProduct, allProducts }: Props
 
   const sizeGridColumns = Math.min(Math.max(availableSizes.length, 1), 5);
 
+  // De momento la guía de tallas solo existe para los "fleece pants"
+  const sizeGuideImage = productName?.toLowerCase().includes("fleece pants")
+    ? "/images/size-guide-fleece-pants.jpg"
+    : null;
+
   const imageUrls = getProductImageUrls(product);
 
 
@@ -862,14 +867,20 @@ export default function ProductPageClient({ initialProduct, allProducts }: Props
 
           {/* Header con título y botón compartir */}
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">
-              <Link className="hover:underline" href="/" target="_blank" rel="noopener noreferrer">
-                {t("product.which_size")}
-              </Link>
-            </h3>
+            {sizeGuideImage && (
+              <h3 className="text-sm font-semibold">
+                <button
+                  type="button"
+                  className="hover:underline"
+                  onClick={() => setModalImage(sizeGuideImage)}
+                >
+                  {t("product.which_size")}
+                </button>
+              </h3>
+            )}
 
             {/* Botón de compartir */}
-            <div className="relative" ref={shareMenuRef}>
+            <div className="relative ml-auto" ref={shareMenuRef}>
               <button
                 type="button"
                 onClick={() => setShowShareOptions((prev) => !prev)}
